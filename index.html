@@ -95,7 +95,7 @@ th[data-sort]{cursor:pointer;user-select:none}th[data-sort]:hover{color:var(--bl
 <section class="card" style="margin:0 0 12px"><div class="sectionhead" style="margin-bottom:10px"><h2>Where each KPM is now</h2><span class="hint">Click a segment to filter the table</span></div><div class="stagebar" id="stagebar"></div><div class="stagelegend" id="stagelegend"></div></section>
 <div class="midrow">
 <section class="card"><div class="sectionhead" style="margin-bottom:8px"><h2>Open KPM per holder</h2></div><div class="hrows" id="hrows"></div></section>
-<section class="card"><div class="sectionhead" style="margin-bottom:8px"><h2>Timeline</h2><div style="display:flex;gap:6px;align-items:center"><div class="seg"><button id="modeMonth" class="on">Month</button><button id="modeWeek">Week</button></div><button class="ghost" id="clearTl" style="padding:4px 9px;font-size:12px">Clear</button></div></div><div class="tlchart" id="tlchart"></div><div class="tlkey"><span><i style="background:#378ADD"></i>Sent</span><span><i style="background:#EF9F27"></i>Construction</span><span><i style="background:#1D9E75"></i>ABD</span><span><i style="background:#7F77DD"></i>Final</span></div></section>
+<section class="card"><div class="sectionhead" style="margin-bottom:8px"><h2>Timeline</h2><div style="display:flex;gap:6px;align-items:center"><div class="seg"><button id="modeMonth" class="on">Month</button><button id="modeWeek">Week</button></div><button class="ghost" id="clearTl" style="padding:4px 9px;font-size:12px">Clear</button></div></div><div class="tlchart" id="tlchart"></div><div class="tlkey"><span><i style="background:#378ADD"></i>Sent</span><span><i style="background:#EF9F27"></i>Construction</span><span><i style="background:#1D9E75"></i>ABD</span><span><i style="background:#7F77DD"></i>Batching</span></div></section>
 </div>
 <div class="filters">
 <input id="search" placeholder="Search Milestone / Package …">
@@ -103,7 +103,7 @@ th[data-sort]{cursor:pointer;user-select:none}th[data-sort]:hover{color:var(--bl
 <select id="hacFilter"></select><select id="conFilter"></select><select id="abdFilter"></select><select id="finFilter"></select>
 </div>
 <section class="card"><div class="sectionhead"><h2>Pending KPM Records</h2><span class="hint" id="count"></span></div>
-<div class="tablewrap"><table><thead><tr><th data-sort="sr">SR</th><th data-sort="lot">LOT</th><th data-sort="milestone">Milestone / Package</th><th data-sort="hac">HAC Status</th><th data-sort="con">Construction Team</th><th data-sort="abd">ABD Team</th><th data-sort="fin">Final Approval</th><th data-sort="holder">Holder</th><th>Notes</th><th data-sort="days">Days</th><th class="admin-only">Action</th></tr></thead><tbody id="tbody"></tbody></table></div></section>
+<div class="tablewrap"><table><thead><tr><th data-sort="sr">SR</th><th data-sort="lot">LOT</th><th data-sort="milestone">Milestone / Package</th><th data-sort="hac">HAC Status</th><th data-sort="con">Construction Team</th><th data-sort="abd">ABD Team</th><th data-sort="fin">Batching Team</th><th data-sort="holder">Holder</th><th>Notes</th><th data-sort="days">Days</th><th class="admin-only">Action</th></tr></thead><tbody id="tbody"></tbody></table></div></section>
 </div>
 
 <div class="overlay" id="overlay"><div class="modal"><h2 id="modalTitle">Add KPM</h2><form id="recordForm"><div class="formgrid" id="formFields"></div><div class="modalfoot"><button type="button" class="ghost" id="cancelBtn">Cancel</button><button type="submit">Save record</button></div></form></div></div>
@@ -124,9 +124,9 @@ window.M29_CONFIG={
 const CFG=window.M29_CONFIG;
 const sb=window.supabase?supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY):null;
 const T='lot38_records',BLANK='__blank__';
-const COLS=[['hac','hac_status','HAC Status','#2457d6'],['con','construction_status','Construction Team Status','#b7791f'],['abd','abd_status','ABD Team Status','#14804a'],['fin','final_status','Final Approval','#7b3fb4']];
-const EVS=[['sent','sent_date','Sent'],['con','construction_date','Construction'],['abd','abd_date','ABD'],['fin','final_date','Final']];
-const FORM=[['sr','SR','number'],['lot','LOT','text'],['milestone','Milestone No.','text'],['package','Package','text'],['hac_status','HAC Status','text','dl_hac_status'],['sent_date','Sent Date','date'],['construction_status','Construction Team Status','text','dl_construction_status'],['construction_date','Construction Date','date'],['abd_status','ABD Team Status','text','dl_abd_status'],['abd_date','ABD Date','date'],['final_status','Final Approval','text','dl_final_status'],['final_date','Final Approval Date','date'],['holder','Holder','text'],['notes','Notes','text']];
+const COLS=[['hac','hac_status','HAC Status','#2457d6'],['con','construction_status','Construction Team Status','#b7791f'],['abd','abd_status','ABD Team Status','#14804a'],['fin','final_status','Batching Team Status','#7b3fb4']];
+const EVS=[['sent','sent_date','Sent'],['con','construction_date','Construction'],['abd','abd_date','ABD'],['fin','final_date','Batching']];
+const FORM=[['sr','SR','number'],['lot','LOT','text'],['milestone','Milestone No.','text'],['package','Package','text'],['hac_status','HAC Status','text','dl_hac_status'],['sent_date','Sent Date','date'],['construction_status','Construction Team Status','text','dl_construction_status'],['construction_date','Construction Date','date'],['abd_status','ABD Team Status','text','dl_abd_status'],['abd_date','ABD Date','date'],['final_status','Batching Team Status','text','dl_final_status'],['final_date','Batching Date','date'],['holder','Holder','text'],['notes','Notes','text']];
 let records=[],isAdmin=false,editingId=null,tlMode='month',tl={p:null,t:null};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -155,14 +155,14 @@ const statColor=v=>v===BLANK?COLOR.muted:COLOR[stClass(v)];
 const TODAY=(()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())})();
 const daysOf=r=>r.sent_date?Math.max(0,Math.floor((TODAY-Date.parse(r.sent_date+'T00:00:00Z'))/864e5)):null;
 const has=(v,w)=>String(v||'').toLowerCase().includes(w);
-function stage(r){const c=r.construction_status,a=r.abd_status,f=r.final_status;
- if(f)return 'atFinal';
- if(a==='Signed'&&c==='Signed')return 'final';
+function stage(r){const c=String(r.construction_status||'').trim().toLowerCase(),a=String(r.abd_status||'').trim().toLowerCase(),b=String(r.final_status||'').trim();
+ if(b)return 'atFinal';
+ if(a==='signed'&&c==='signed')return 'final';
  if(a)return 'abd';
- if(c==='Signed')return 'conSigned';
+ if(c==='signed')return 'conSigned';
  if(c)return 'con';
  return 'wait'}
-const STAGES=[['wait','Waiting for Construction','#B4B2A9','#2C2C2A'],['con','At Construction','#378ADD','#fff'],['conSigned','Signed by Construction, waiting ABD','#EF9F27','#412402'],['abd','At ABD','#5DCAA5','#04342C'],['final','Signed by ABD, waiting final approval','#1D9E75','#fff'],['atFinal','At Final Approval','#7F77DD','#fff']];
+const STAGES=[['wait','Waiting for Construction','#B4B2A9','#2C2C2A'],['con','At Construction','#378ADD','#fff'],['conSigned','Signed by Construction, waiting ABD','#EF9F27','#412402'],['abd','At ABD','#5DCAA5','#04342C'],['final','Signed by ABD, waiting Batching','#1D9E75','#fff'],['atFinal','At Batching','#7F77DD','#fff']];
 const QF={wait:r=>stage(r)==='wait',con:r=>stage(r)==='con',conSigned:r=>stage(r)==='conSigned',abd:r=>stage(r)==='abd',final:r=>stage(r)==='final',atFinal:r=>stage(r)==='atFinal',
  comments:r=>has(r.construction_status,'comment')||has(r.abd_status,'comment')||has(r.final_status,'comment'),over60:r=>(daysOf(r)??-1)>60};
 const QNAME={comments:'Comments awaiting reply',over60:'Pending over 60 days',...Object.fromEntries(STAGES.map(s=>[s[0],s[1]]))};
@@ -204,7 +204,7 @@ function render(){
     return `<div class="card sc"><div class="kpi-label">${title}</div><div class="rows">${cnt.map(([v,c])=>`<button type="button" class="srow ${v===BLANK?'blank':''} ${cur===v?'on':''}" data-col="${k}" data-val="${esc(v)}"><span class="nm">${v===BLANK?'No status yet':esc(v)}</span><b>${c}</b><span class="mini"><i style="width:${n?c/n*100:0}%;background:${statColor(v)}"></i></span></button>`).join('')}</div></div>`}).join('');
   /* quick cards */
   const qn=k=>records.filter(QF[k]).length;
-  const Q=[['conSigned','Signed by Construction, waiting ABD','amber'],['final','Signed by ABD, waiting final approval','green'],['comments','Comments awaiting reply','amber'],['over60','Pending over 60 days','red']];
+  const Q=[['conSigned','Signed by Construction, waiting ABD','amber'],['final','Signed by ABD, waiting Batching','green'],['comments','Comments awaiting reply','amber'],['over60','Pending over 60 days','red']];
   $('qrow').innerHTML=Q.map(([k,l,c])=>`<button type="button" class="qc ${c} ${qf===k?'on':''}" data-q="${k}"><small>${l}</small><b>${qn(k)}</b></button>`).join('');
   /* stage bar */
   const sc={};STAGES.forEach(([k])=>sc[k]=qn(k));
@@ -282,13 +282,14 @@ $('excelFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;
   const h=arr[hi].map(x=>String(x||'').trim().toLowerCase());
   const ix=(...names)=>{for(const n of names){const i=h.indexOf(n.toLowerCase());if(i>=0)return i}throw Error('Missing column: '+names[0])};
   const ixo=(...n)=>{try{return ix(...n)}catch(e){return -1}};
-  const C={sr:ix('SR'),lot:ix('LOT'),ms:ix('Milestone No.'),pk:ix('Packge','Package'),hac:ix('HAC Status'),sent:ix('Sent Date'),con:ix('Construction Team Status'),cond:ix('Date'),abd:ix('ABD Team Status'),abdd:ix('Date2'),fin:ixo('Final Approval'),find:ixo('Date3'),hold:ix('Holder'),notes:ix('Notes')};
+  const C={sr:ixo('SR'),lot:ix('LOT'),ms:ix('Milestone No.'),pk:ix('Packge','Package'),hac:ix('HAC Status'),sent:ix('Send Date','Sent Date'),con:ix('Construction Team Status'),cond:ix('Date'),abd:ix('ABD Team Status'),abdd:ix('Date2'),fin:ix('Batching Team Status','Final Approval'),find:ixo('Date3'),hold:ix('Holder'),notes:ix('Notes')};
   const S=v=>{if(v==null)return null;const s=String(v).trim();return s?s:null};
   const D=v=>{if(v==null||v==='')return null;if(v instanceof Date)return ymd(v);if(typeof v==='number'){const p=XLSX.SSF.parse_date_code(v);return `${p.y}-${String(p.m).padStart(2,'0')}-${String(p.d).padStart(2,'0')}`}const s=String(v).trim().slice(0,10);return /^\d{4}-\d{2}-\d{2}$/.test(s)?s:null};
   const imported=[];
   for(const row of arr.slice(hi+1)){
    const ms=S(row[C.ms]),pk=S(row[C.pk]);if(!ms||!pk)continue;
-   imported.push({sr:Number(row[C.sr])||imported.length+1,lot:S(row[C.lot])||'',milestone:ms,package:pk,hac_status:S(row[C.hac]),sent_date:D(row[C.sent]),construction_status:S(row[C.con]),construction_date:D(row[C.cond]),abd_status:S(row[C.abd]),abd_date:D(row[C.abdd]),final_status:S(row[C.fin]),final_date:D(row[C.find]),holder:S(row[C.hold]),notes:S(row[C.notes])});
+   const sr=C.sr>=0?Number(row[C.sr]):0;
+   imported.push({sr:sr||imported.length+1,lot:S(row[C.lot])||'',milestone:ms,package:pk,hac_status:S(row[C.hac]),sent_date:D(row[C.sent]),construction_status:S(row[C.con]),construction_date:D(row[C.cond]),abd_status:S(row[C.abd]),abd_date:D(row[C.abdd]),final_status:S(row[C.fin]),final_date:D(row[C.find]),holder:S(row[C.hold]),notes:S(row[C.notes])});
   }
   if(!imported.length)throw Error('No records found.');
   const key=r=>r.milestone+'||'+r.package;
@@ -302,7 +303,7 @@ $('excelFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;
   tl={p:null,t:null};await load();alert('Import completed.');
  }catch(err){fail(err,'Import failed')}finally{e.target.value=''}};
 $('exportBtn').onclick=()=>{if(!window.XLSX)return alert('Excel library could not load.');
- const data=[['SR','LOT','Milestone No.','Package','HAC Status','Sent Date','Construction Team Status','Date','ABD Team Status','Date2','Final Approval','Date3','Holder','Notes'],...records.map(r=>[r.sr,r.lot,r.milestone,r.package,r.hac_status,r.sent_date,r.construction_status,r.construction_date,r.abd_status,r.abd_date,r.final_status,r.final_date,r.holder,r.notes])];
+ const data=[['SR','LOT','Milestone No.','Package','HAC Status','Send Date','Construction Team Status','Date','ABD Team Status','Date2','Batching Team Status','Date3','Holder','Notes'],...records.map(r=>[r.sr,r.lot,r.milestone,r.package,r.hac_status,r.sent_date,r.construction_status,r.construction_date,r.abd_status,r.abd_date,r.final_status,r.final_date,r.holder,r.notes])];
  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(data),'Lot 38');XLSX.writeFile(wb,'Pending_KPM_Lot38_Export.xlsx')};
 
 /* ---------- start ---------- */
