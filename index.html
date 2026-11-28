@@ -59,7 +59,9 @@ td.note{white-space:normal;min-width:140px}table{min-width:1080px}.tablewrap{max
 .qrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 12px}
 .qc{border:1px solid transparent;border-radius:10px;padding:8px 12px;text-align:left;font-weight:500;display:flex;flex-direction:column;gap:2px;width:100%}
 .qc small{font-size:11px;font-weight:500;line-height:1.25}.qc b{font-size:20px;font-weight:700;line-height:1.15}.qc.on{border-color:currentColor;box-shadow:0 0 0 2px #00000012}
-.qc.blue{background:#E8EFFB;color:#23417D}.qc.amber{background:#FAEEDA;color:#633806}.qc.green{background:#EAF3DE;color:#27500A}.qc.red{background:#FCEBEB;color:#791F1F}
+.cardgroup-title{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:15px 0 7px}.cardgroup-title h2{font-size:14px;margin:0}.cardgroup-title .hint{font-size:11px}
+.qrow .qc{min-height:68px}.qc .qhint{font-size:10px;font-weight:500;line-height:1.25;opacity:.78}
+.qc.blue{background:#E8EFFB;color:#23417D}.qc.amber{background:#FAEEDA;color:#633806}.qc.green{background:#EAF3DE;color:#27500A}.qc.purple{background:#F1EBFB;color:#4F378A}.qc.red{background:#FCEBEB;color:#791F1F}
 .midrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:12px;margin:0 0 15px;align-items:stretch}
 @media(max-width:850px){.midrow{grid-template-columns:1fr}.qrow{grid-template-columns:1fr 1fr}}
 .hrows{display:grid;gap:2px;max-height:230px;overflow-y:auto}
@@ -86,7 +88,9 @@ th[data-sort]{cursor:pointer;user-select:none}th[data-sort]:hover{color:var(--bl
 </div></header>
 <div class="wrap">
 <div id="banner"></div>
+<div class="cardgroup-title"><h2>Current status by team</h2><span class="hint">Each status count belongs to its own team column.</span></div>
 <div class="kpis" id="kpis"></div>
+<div class="cardgroup-title"><h2>At team and follow-up counts</h2><span class="hint">Each KPM is counted once per card.</span></div>
 <div class="qrow" id="qrow"></div>
 <div class="midrow">
 <section class="card"><div class="sectionhead" style="margin-bottom:8px"><h2>Open KPM per holder</h2></div><div class="hrows" id="hrows"></div></section>
@@ -98,7 +102,7 @@ th[data-sort]{cursor:pointer;user-select:none}th[data-sort]:hover{color:var(--bl
 <select id="conFilter"></select><select id="abdFilter"></select><select id="finFilter"></select>
 </div>
 <section class="card"><div class="sectionhead"><h2>Pending KPM Records</h2><span class="hint" id="count"></span></div>
-<div class="tablewrap"><table><thead><tr><th data-sort="sr">SR</th><th data-sort="lot">LOT</th><th data-sort="milestone">Milestone / Package</th><th data-sort="sent">Send Date</th><th data-sort="con">Construction Team</th><th data-sort="abd">ABD Team</th><th data-sort="fin">Batching Team</th><th data-sort="holder">Holder</th><th>Notes</th><th data-sort="days">Days</th><th class="admin-only">Action</th></tr></thead><tbody id="tbody"></tbody></table></div></section>
+<div class="tablewrap"><table><thead><tr><th data-sort="sr">SR</th><th data-sort="lot">LOT</th><th data-sort="milestone">Milestone / Package</th><th data-sort="sent">HAC<div class="hint">Send Date</div></th><th data-sort="con">Construction Team</th><th data-sort="abd">ABD Team</th><th data-sort="fin">Batching Team</th><th data-sort="holder">Holder</th><th>Notes</th><th data-sort="days">Days</th><th class="admin-only">Action</th></tr></thead><tbody id="tbody"></tbody></table></div></section>
 </div>
 
 <div class="overlay" id="overlay"><div class="modal"><h2 id="modalTitle">Add KPM</h2><form id="recordForm"><div class="formgrid" id="formFields"></div><div class="modalfoot"><button type="button" class="ghost" id="cancelBtn">Cancel</button><button type="submit">Save record</button></div></form></div></div>
@@ -121,7 +125,7 @@ const sb=window.supabase?supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANO
 const T='lot38_records',BLANK='__blank__';
 const COLS=[['con','construction_status','Construction Team Status','#b7791f'],['abd','abd_status','ABD Team Status','#14804a'],['fin','final_status','Batching Team Status','#7b3fb4']];
 const EVS=[['sent','sent_date','Sent'],['con','construction_date','Construction'],['abd','abd_date','ABD'],['fin','final_date','Batching']];
-const FORM=[['sr','SR','number'],['lot','LOT','text'],['milestone','Milestone No.','text'],['package','Package','text'],['sent_date','Send Date','date'],['construction_status','Construction Team Status','text','dl_construction_status'],['construction_date','Construction Date','date'],['abd_status','ABD Team Status','text','dl_abd_status'],['abd_date','ABD Date','date'],['final_status','Batching Team Status','text','dl_final_status'],['final_date','Batching Date','date'],['holder','Holder','text'],['notes','Notes','text']];
+const FORM=[['sr','SR','number'],['lot','LOT','text'],['milestone','Milestone No.','text'],['package','Package','text'],['sent_date','HAC / Send Date','date'],['construction_status','Construction Team Status','text','dl_construction_status'],['construction_date','Construction Date','date'],['abd_status','ABD Team Status','text','dl_abd_status'],['abd_date','ABD Date','date'],['final_status','Batching Team Status','text','dl_final_status'],['final_date','Batching Date','date'],['holder','Holder','text'],['notes','Notes','text']];
 let records=[],isAdmin=false,editingId=null,tlMode='month',tl={p:null,t:null};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -152,11 +156,9 @@ const daysOf=r=>r.sent_date?Math.max(0,Math.floor((TODAY-Date.parse(r.sent_date+
 const has=(v,w)=>String(v||'').toLowerCase().includes(w);
 const isUnderReview=s=>String(s||'').trim().toLowerCase().startsWith('under review');
 const underReviewTeams=r=>[['Construction',r.construction_status],['ABD',r.abd_status],['Batching',r.final_status]].filter(([,s])=>isUnderReview(s)).map(([team])=>team);
-const hasHolder=r=>!!String(r.holder||'').trim();
-const inReview=(status,r)=>isUnderReview(status)||(has(status,'comment')&&hasHolder(r));
-const QF={con:r=>inReview(r.construction_status,r),conSigned:r=>inReview(r.abd_status,r),final:r=>inReview(r.final_status,r),
- comments:r=>hasHolder(r)&&(has(r.construction_status,'comment')||has(r.abd_status,'comment')||has(r.final_status,'comment')),over15:r=>(daysOf(r)??-1)>15};
-const QNAME={con:'At Construction',conSigned:'Signed by Construction, waiting ABD',final:'Signed by ABD, waiting Batching',comments:'Comments awaiting reply',over15:'Pending over 15 days'};
+const QF={con:r=>isUnderReview(r.construction_status),abd:r=>isUnderReview(r.abd_status),fin:r=>isUnderReview(r.final_status),
+ comments:r=>has(r.construction_status,'comment')||has(r.abd_status,'comment')||has(r.final_status,'comment'),over15:r=>(daysOf(r)??-1)>15};
+const QNAME={con:'At Construction Team',abd:'At ABD Team',fin:'At Batching Team',comments:'KPMs with Comments',over15:'Pending over 15 days'};
 let qf=null,sort={k:'sr',dir:1};
 
 /* timeline */
@@ -195,8 +197,8 @@ function render(){
     return `<div class="card sc"><div class="kpi-label">${title}</div><div class="rows">${cnt.map(([v,c])=>`<button type="button" class="srow ${v===BLANK?'blank':''} ${cur===v?'on':''}" data-col="${k}" data-val="${esc(v)}"><span class="nm">${v===BLANK?'No status yet':esc(v)}</span><b>${c}</b><span class="mini"><i style="width:${n?c/n*100:0}%;background:${statColor(v)}"></i></span></button>`).join('')}</div></div>`}).join('');
   /* quick cards */
   const qn=k=>records.filter(QF[k]).length;
-   const Q=[['con','At Construction','blue'],['conSigned','Signed by Construction, waiting ABD','amber'],['final','Signed by ABD, waiting Batching','green'],['comments','Comments awaiting reply','amber'],['over15','Pending over 15 days','red']];
-  $('qrow').innerHTML=Q.map(([k,l,c])=>`<button type="button" class="qc ${c} ${qf===k?'on':''}" data-q="${k}"><small>${l}</small><b>${qn(k)}</b></button>`).join('');
+   const Q=[['con','At Construction Team','Under Review only','blue'],['abd','At ABD Team','Under Review only','green'],['fin','At Batching Team','Under Review only','purple'],['comments','KPMs with Comments','Commented in any team · counted once','amber'],['over15','Pending over 15 days','Based on HAC / Send Date','red']];
+  $('qrow').innerHTML=Q.map(([k,l,h,c])=>`<button type="button" class="qc ${c} ${qf===k?'on':''}" data-q="${k}"><small>${l}</small><b>${qn(k)}</b><span class="qhint">${h}</span></button>`).join('');
   /* selects */
   const uniq=a=>[...new Set(a)].sort((x,y)=>String(x).localeCompare(String(y),undefined,{numeric:true}));
   fillSelect('lotFilter','All LOTs',uniq(records.map(r=>r.lot||'—')));
