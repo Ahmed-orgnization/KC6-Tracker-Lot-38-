@@ -150,9 +150,10 @@ const statColor=v=>v===BLANK?COLOR.muted:COLOR[stClass(v)];
 const TODAY=(()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())})();
 const daysOf=r=>r.sent_date?Math.max(0,Math.floor((TODAY-Date.parse(r.sent_date+'T00:00:00Z'))/864e5)):null;
 const has=(v,w)=>String(v||'').toLowerCase().includes(w);
-const underReviewTeams=r=>[['Construction',r.construction_status],['ABD',r.abd_status],['Batching',r.final_status]].filter(([,s])=>String(s||'').trim().toLowerCase()==='under review').map(([team])=>team);
+const isUnderReview=s=>String(s||'').trim().toLowerCase().startsWith('under review');
+const underReviewTeams=r=>[['Construction',r.construction_status],['ABD',r.abd_status],['Batching',r.final_status]].filter(([,s])=>isUnderReview(s)).map(([team])=>team);
 const hasHolder=r=>!!String(r.holder||'').trim();
-const inReview=(status,r)=>String(status||'').trim().toLowerCase()==='under review'||(has(status,'comment')&&hasHolder(r));
+const inReview=(status,r)=>isUnderReview(status)||(has(status,'comment')&&hasHolder(r));
 const QF={con:r=>inReview(r.construction_status,r),conSigned:r=>inReview(r.abd_status,r),final:r=>inReview(r.final_status,r),
  comments:r=>hasHolder(r)&&(has(r.construction_status,'comment')||has(r.abd_status,'comment')||has(r.final_status,'comment')),over15:r=>(daysOf(r)??-1)>15};
 const QNAME={con:'At Construction',conSigned:'Signed by Construction, waiting ABD',final:'Signed by ABD, waiting Batching',comments:'Comments awaiting reply',over15:'Pending over 15 days'};
