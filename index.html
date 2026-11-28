@@ -37,9 +37,9 @@ table{border-collapse:collapse;width:100%;min-width:930px}th,td{padding:11px 10p
 .legend button{cursor:pointer}.legend button:hover{background:#f1f5ff}.legend button.on{background:#e8efff;font-weight:700}
 .legend i{width:9px;height:9px;border-radius:50%;flex:none}.legend b{margin-left:auto}
 @media(max-width:850px){.toprow{grid-template-columns:1fr 1fr}.tlcard{grid-column:1/-1}}
-.kpis{grid-template-columns:minmax(110px,.6fr) repeat(4,minmax(0,1fr))}
-@media(max-width:850px){.kpis{grid-template-columns:130px repeat(4,225px)}}
-.filters{grid-template-columns:2fr repeat(6,1fr)}
+.kpis{grid-template-columns:minmax(110px,.6fr) repeat(3,minmax(0,1fr))}
+@media(max-width:850px){.kpis{grid-template-columns:130px repeat(3,225px)}}
+.filters{grid-template-columns:2fr repeat(5,1fr)}
 @media(max-width:850px){.filters{grid-template-columns:1fr 1fr}.filters input:first-child{grid-column:1/-1}}
 .sc{padding:12px}.sc .rows{display:grid;gap:1px;margin-top:6px}
 .srow{display:grid;grid-template-columns:1fr auto;gap:2px 8px;background:none;color:var(--ink);padding:4px 6px;border-radius:7px;width:100%;text-align:left;font-weight:500;font-size:12px}
@@ -52,18 +52,14 @@ table{border-collapse:collapse;width:100%;min-width:930px}th,td{padding:11px 10p
 .st{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:650}
 .st.ok{background:#e6f6ed;color:var(--green)}.st.warn{background:#fdf0dc;color:#9a6410}.st.info{background:#e8efff;color:var(--blue)}.st.muted{background:#eef1f5;color:#697386}
 .pkg{font-size:11px;font-family:Consolas,monospace;max-width:230px;white-space:normal;word-break:break-all}
+.alert-mark{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;margin-left:6px;border-radius:50%;background:#FCEBEB;color:#A12828;font-size:12px;font-weight:800;vertical-align:1px;cursor:help}
 td.note{white-space:normal;min-width:140px}table{min-width:1080px}.tablewrap{max-height:72vh}
 .admin-only{display:none}.is-admin .admin-only{display:revert}.is-admin .viewer-only{display:none}
 .status{color:#c7d2e5;font-size:12px}.banner{background:#fff4d6;border:1px solid #f1d58a;color:#6a4b00;padding:10px 14px;border-radius:10px;margin:12px 0}
-.qrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.qrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 12px}
 .qc{border:1px solid transparent;border-radius:10px;padding:8px 12px;text-align:left;font-weight:500;display:flex;flex-direction:column;gap:2px;width:100%}
 .qc small{font-size:11px;font-weight:500;line-height:1.25}.qc b{font-size:20px;font-weight:700;line-height:1.15}.qc.on{border-color:currentColor;box-shadow:0 0 0 2px #00000012}
-.qc.amber{background:#FAEEDA;color:#633806}.qc.green{background:#EAF3DE;color:#27500A}.qc.red{background:#FCEBEB;color:#791F1F}
-.stagebar{display:flex;gap:2px;height:36px;border-radius:8px;overflow:hidden}
-.sg{border-radius:0;padding:0;font-size:13px;font-weight:700;min-width:0;display:flex;align-items:center;justify-content:center}.sg.dim{opacity:.35}.sg.on{outline:2px solid var(--ink);outline-offset:-2px}
-.stagelegend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12px}
-.stagelegend button{background:none;color:var(--ink);padding:2px 6px;border-radius:6px;font-weight:500;font-size:12px}.stagelegend button.on{background:#e8efff;font-weight:700}
-.stagelegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.qc.blue{background:#E8EFFB;color:#23417D}.qc.amber{background:#FAEEDA;color:#633806}.qc.green{background:#EAF3DE;color:#27500A}.qc.red{background:#FCEBEB;color:#791F1F}
 .midrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:12px;margin:0 0 15px;align-items:stretch}
 @media(max-width:850px){.midrow{grid-template-columns:1fr}.qrow{grid-template-columns:1fr 1fr}}
 .hrows{display:grid;gap:2px;max-height:230px;overflow-y:auto}
@@ -92,7 +88,6 @@ th[data-sort]{cursor:pointer;user-select:none}th[data-sort]:hover{color:var(--bl
 <div id="banner"></div>
 <div class="kpis" id="kpis"></div>
 <div class="qrow" id="qrow"></div>
-<section class="card" style="margin:0 0 12px"><div class="sectionhead" style="margin-bottom:10px"><h2>Where each KPM is now</h2><span class="hint">Click a segment to filter the table</span></div><div class="stagebar" id="stagebar"></div><div class="stagelegend" id="stagelegend"></div></section>
 <div class="midrow">
 <section class="card"><div class="sectionhead" style="margin-bottom:8px"><h2>Open KPM per holder</h2></div><div class="hrows" id="hrows"></div></section>
 <section class="card"><div class="sectionhead" style="margin-bottom:8px"><h2>Timeline</h2><div style="display:flex;gap:6px;align-items:center"><div class="seg"><button id="modeMonth" class="on">Month</button><button id="modeWeek">Week</button></div><button class="ghost" id="clearTl" style="padding:4px 9px;font-size:12px">Clear</button></div></div><div class="tlchart" id="tlchart"></div><div class="tlkey"><span><i style="background:#378ADD"></i>Sent</span><span><i style="background:#EF9F27"></i>Construction</span><span><i style="background:#1D9E75"></i>ABD</span><span><i style="background:#7F77DD"></i>Batching</span></div></section>
@@ -100,10 +95,10 @@ th[data-sort]{cursor:pointer;user-select:none}th[data-sort]:hover{color:var(--bl
 <div class="filters">
 <input id="search" placeholder="Search Milestone / Package …">
 <select id="lotFilter"></select><select id="holderFilter"></select>
-<select id="hacFilter"></select><select id="conFilter"></select><select id="abdFilter"></select><select id="finFilter"></select>
+<select id="conFilter"></select><select id="abdFilter"></select><select id="finFilter"></select>
 </div>
 <section class="card"><div class="sectionhead"><h2>Pending KPM Records</h2><span class="hint" id="count"></span></div>
-<div class="tablewrap"><table><thead><tr><th data-sort="sr">SR</th><th data-sort="lot">LOT</th><th data-sort="milestone">Milestone / Package</th><th data-sort="hac">HAC Status</th><th data-sort="con">Construction Team</th><th data-sort="abd">ABD Team</th><th data-sort="fin">Batching Team</th><th data-sort="holder">Holder</th><th>Notes</th><th data-sort="days">Days</th><th class="admin-only">Action</th></tr></thead><tbody id="tbody"></tbody></table></div></section>
+<div class="tablewrap"><table><thead><tr><th data-sort="sr">SR</th><th data-sort="lot">LOT</th><th data-sort="milestone">Milestone / Package</th><th data-sort="sent">Send Date</th><th data-sort="con">Construction Team</th><th data-sort="abd">ABD Team</th><th data-sort="fin">Batching Team</th><th data-sort="holder">Holder</th><th>Notes</th><th data-sort="days">Days</th><th class="admin-only">Action</th></tr></thead><tbody id="tbody"></tbody></table></div></section>
 </div>
 
 <div class="overlay" id="overlay"><div class="modal"><h2 id="modalTitle">Add KPM</h2><form id="recordForm"><div class="formgrid" id="formFields"></div><div class="modalfoot"><button type="button" class="ghost" id="cancelBtn">Cancel</button><button type="submit">Save record</button></div></form></div></div>
@@ -124,9 +119,9 @@ window.M29_CONFIG={
 const CFG=window.M29_CONFIG;
 const sb=window.supabase?supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY):null;
 const T='lot38_records',BLANK='__blank__';
-const COLS=[['hac','hac_status','HAC Status','#2457d6'],['con','construction_status','Construction Team Status','#b7791f'],['abd','abd_status','ABD Team Status','#14804a'],['fin','final_status','Batching Team Status','#7b3fb4']];
+const COLS=[['con','construction_status','Construction Team Status','#b7791f'],['abd','abd_status','ABD Team Status','#14804a'],['fin','final_status','Batching Team Status','#7b3fb4']];
 const EVS=[['sent','sent_date','Sent'],['con','construction_date','Construction'],['abd','abd_date','ABD'],['fin','final_date','Batching']];
-const FORM=[['sr','SR','number'],['lot','LOT','text'],['milestone','Milestone No.','text'],['package','Package','text'],['hac_status','HAC Status','text','dl_hac_status'],['sent_date','Sent Date','date'],['construction_status','Construction Team Status','text','dl_construction_status'],['construction_date','Construction Date','date'],['abd_status','ABD Team Status','text','dl_abd_status'],['abd_date','ABD Date','date'],['final_status','Batching Team Status','text','dl_final_status'],['final_date','Batching Date','date'],['holder','Holder','text'],['notes','Notes','text']];
+const FORM=[['sr','SR','number'],['lot','LOT','text'],['milestone','Milestone No.','text'],['package','Package','text'],['sent_date','Send Date','date'],['construction_status','Construction Team Status','text','dl_construction_status'],['construction_date','Construction Date','date'],['abd_status','ABD Team Status','text','dl_abd_status'],['abd_date','ABD Date','date'],['final_status','Batching Team Status','text','dl_final_status'],['final_date','Batching Date','date'],['holder','Holder','text'],['notes','Notes','text']];
 let records=[],isAdmin=false,editingId=null,tlMode='month',tl={p:null,t:null};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -155,17 +150,12 @@ const statColor=v=>v===BLANK?COLOR.muted:COLOR[stClass(v)];
 const TODAY=(()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())})();
 const daysOf=r=>r.sent_date?Math.max(0,Math.floor((TODAY-Date.parse(r.sent_date+'T00:00:00Z'))/864e5)):null;
 const has=(v,w)=>String(v||'').toLowerCase().includes(w);
-function stage(r){const c=String(r.construction_status||'').trim().toLowerCase(),a=String(r.abd_status||'').trim().toLowerCase(),b=String(r.final_status||'').trim();
- if(b)return 'atFinal';
- if(a==='signed'&&c==='signed')return 'final';
- if(a)return 'abd';
- if(c==='signed')return 'conSigned';
- if(c)return 'con';
- return 'wait'}
-const STAGES=[['wait','Waiting for Construction','#B4B2A9','#2C2C2A'],['con','At Construction','#378ADD','#fff'],['conSigned','Signed by Construction, waiting ABD','#EF9F27','#412402'],['abd','At ABD','#5DCAA5','#04342C'],['final','Signed by ABD, waiting Batching','#1D9E75','#fff'],['atFinal','At Batching','#7F77DD','#fff']];
-const QF={wait:r=>stage(r)==='wait',con:r=>stage(r)==='con',conSigned:r=>stage(r)==='conSigned',abd:r=>stage(r)==='abd',final:r=>stage(r)==='final',atFinal:r=>stage(r)==='atFinal',
- comments:r=>has(r.construction_status,'comment')||has(r.abd_status,'comment')||has(r.final_status,'comment'),over60:r=>(daysOf(r)??-1)>60};
-const QNAME={comments:'Comments awaiting reply',over60:'Pending over 60 days',...Object.fromEntries(STAGES.map(s=>[s[0],s[1]]))};
+const underReviewTeams=r=>[['Construction',r.construction_status],['ABD',r.abd_status],['Batching',r.final_status]].filter(([,s])=>String(s||'').trim().toLowerCase()==='under review').map(([team])=>team);
+const hasHolder=r=>!!String(r.holder||'').trim();
+const inReview=(status,r)=>String(status||'').trim().toLowerCase()==='under review'||(has(status,'comment')&&hasHolder(r));
+const QF={con:r=>inReview(r.construction_status,r),conSigned:r=>inReview(r.abd_status,r),final:r=>inReview(r.final_status,r),
+ comments:r=>hasHolder(r)&&(has(r.construction_status,'comment')||has(r.abd_status,'comment')||has(r.final_status,'comment')),over15:r=>(daysOf(r)??-1)>15};
+const QNAME={con:'At Construction',conSigned:'Signed by Construction, waiting ABD',final:'Signed by ABD, waiting Batching',comments:'Comments awaiting reply',over15:'Pending over 15 days'};
 let qf=null,sort={k:'sr',dir:1};
 
 /* timeline */
@@ -185,7 +175,7 @@ function match(r){
   if(tl.p){const ev=tl.t?EVS.filter(e=>e[0]===tl.t):EVS;if(!ev.some(([,f])=>pkey(r[f])===tl.p))return false}
   return true}
 const filtered=()=>records.filter(match);
-function sorted(a){const g={sr:r=>Number(r.sr),lot:r=>r.lot||'',milestone:r=>r.milestone,hac:r=>r.hac_status||'',con:r=>r.construction_status||'',abd:r=>r.abd_status||'',fin:r=>r.final_status||'',holder:r=>holderKey(r),days:r=>daysOf(r)}[sort.k];
+function sorted(a){const g={sr:r=>Number(r.sr),lot:r=>r.lot||'',milestone:r=>r.milestone,sent:r=>r.sent_date||'',con:r=>r.construction_status||'',abd:r=>r.abd_status||'',fin:r=>r.final_status||'',holder:r=>holderKey(r),days:r=>daysOf(r)}[sort.k];
  return a.slice().sort((x,y)=>{const u=g(x),v=g(y),bx=u===null||u==='',by=v===null||v==='';if(bx!==by)return bx?1:-1;
   const c=typeof u==='number'&&typeof v==='number'?u-v:String(u).localeCompare(String(v),undefined,{numeric:true});return c*sort.dir||(Number(x.sr)-Number(y.sr))})}
 
@@ -204,12 +194,8 @@ function render(){
     return `<div class="card sc"><div class="kpi-label">${title}</div><div class="rows">${cnt.map(([v,c])=>`<button type="button" class="srow ${v===BLANK?'blank':''} ${cur===v?'on':''}" data-col="${k}" data-val="${esc(v)}"><span class="nm">${v===BLANK?'No status yet':esc(v)}</span><b>${c}</b><span class="mini"><i style="width:${n?c/n*100:0}%;background:${statColor(v)}"></i></span></button>`).join('')}</div></div>`}).join('');
   /* quick cards */
   const qn=k=>records.filter(QF[k]).length;
-  const Q=[['conSigned','Signed by Construction, waiting ABD','amber'],['final','Signed by ABD, waiting Batching','green'],['comments','Comments awaiting reply','amber'],['over60','Pending over 60 days','red']];
+   const Q=[['con','At Construction','blue'],['conSigned','Signed by Construction, waiting ABD','amber'],['final','Signed by ABD, waiting Batching','green'],['comments','Comments awaiting reply','amber'],['over15','Pending over 15 days','red']];
   $('qrow').innerHTML=Q.map(([k,l,c])=>`<button type="button" class="qc ${c} ${qf===k?'on':''}" data-q="${k}"><small>${l}</small><b>${qn(k)}</b></button>`).join('');
-  /* stage bar */
-  const sc={};STAGES.forEach(([k])=>sc[k]=qn(k));
-  $('stagebar').innerHTML=STAGES.filter(s=>sc[s[0]]).map(([k,l,bg,fg])=>`<button type="button" class="sg ${qf===k?'on':''} ${qf&&qf!==k?'dim':''}" data-q="${k}" style="flex:${sc[k]};background:${bg};color:${fg}" title="${esc(l)}: ${sc[k]}">${sc[k]}</button>`).join('');
-  $('stagelegend').innerHTML=STAGES.map(([k,l,bg])=>`<button type="button" class="${qf===k?'on':''}" data-q="${k}"><i style="background:${bg}"></i>${esc(l)} · ${sc[k]}</button>`).join('');
   /* selects */
   const uniq=a=>[...new Set(a)].sort((x,y)=>String(x).localeCompare(String(y),undefined,{numeric:true}));
   fillSelect('lotFilter','All LOTs',uniq(records.map(r=>r.lot||'—')));
@@ -226,7 +212,7 @@ function render(){
   $('modeMonth').classList.toggle('on',tlMode==='month');$('modeWeek').classList.toggle('on',tlMode==='week');
   /* table */
   const dc=(s,d)=>`${stPill(s)}${d?`<div class="dt">${dateLabel(d)}</div>`:''}`;
-  $('tbody').innerHTML=data.map(r=>{const d=daysOf(r);return `<tr><td>${esc(r.sr)}</td><td>${esc(r.lot)}</td><td><b>${esc(r.milestone)}</b><div class="pkg" style="min-width:240px">${esc(r.package)}</div></td><td>${dc(r.hac_status,r.sent_date)}</td><td>${dc(r.construction_status,r.construction_date)}</td><td>${dc(r.abd_status,r.abd_date)}</td><td>${dc(r.final_status,r.final_date)}</td><td>${esc(String(r.holder||'').replace(/\n/g,' · '))}</td><td class="note">${esc(r.notes)}</td><td>${d===null?'—':`<span class="days ${d>60?'w2':d>30?'w1':'w0'}">${d}</span>`}</td><td class="rowactions admin-only"><button class="secondary" data-edit="${r.id}">Edit</button> <button class="ghost" data-del="${r.id}">Delete</button></td></tr>`}).join('')||'<tr><td colspan="11">No matching records</td></tr>';
+  $('tbody').innerHTML=data.map(r=>{const d=daysOf(r),teams=underReviewTeams(r),alert=teams.length>1?`<span class="alert-mark" role="img" aria-label="Under Review in multiple teams" title="Under Review in: ${esc(teams.join(', '))}">!</span>`:'';return `<tr><td>${esc(r.sr)}</td><td>${esc(r.lot)}</td><td><b>${esc(r.milestone)}</b>${alert}<div class="pkg" style="min-width:240px">${esc(r.package)}</div></td><td>${dateLabel(r.sent_date)||'—'}</td><td>${dc(r.construction_status,r.construction_date)}</td><td>${dc(r.abd_status,r.abd_date)}</td><td>${dc(r.final_status,r.final_date)}</td><td>${esc(String(r.holder||'').replace(/\n/g,' · '))}</td><td class="note">${esc(r.notes)}</td><td>${d===null?'—':`<span class="days ${d>60?'w2':d>30?'w1':'w0'}">${d}</span>`}</td><td class="rowactions admin-only"><button class="secondary" data-edit="${r.id}">Edit</button> <button class="ghost" data-del="${r.id}">Delete</button></td></tr>`}).join('')||'<tr><td colspan="11">No matching records</td></tr>';
   document.querySelectorAll('th[data-sort]').forEach(th=>th.textContent=th.textContent.replace(/ [▲▼]$/,'')+(th.dataset.sort===sort.k?(sort.dir>0?' ▲':' ▼'):''));
   $('count').textContent=`Showing ${data.length} of ${n} records`+(qf?` · ${QNAME[qf]}`:'')+(tl.p?` · ${plabel(tl.p)}${tl.t?' · '+EVS.find(e=>e[0]===tl.t)[2]:''}`:'');
 }
@@ -235,12 +221,12 @@ function render(){
 const toggleSel=(id,v)=>{const s=$(id);s.value=s.value===v?'':v;render()};
 $('kpis').addEventListener('click',e=>{const b=e.target.closest('.srow');if(b)toggleSel(b.dataset.col+'Filter',b.dataset.val)});
 $('hrows').addEventListener('click',e=>{const b=e.target.closest('[data-holder]');if(b)toggleSel('holderFilter',b.dataset.holder)});
-for(const id of ['qrow','stagebar','stagelegend'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;qf=qf===b.dataset.q?null:b.dataset.q;render()});
+for(const id of ['qrow'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;qf=qf===b.dataset.q?null:b.dataset.q;render()});
 $('tlchart').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const t=b.dataset.t||null;tl=(tl.p===b.dataset.p&&tl.t===t)?{p:null,t:null}:{p:b.dataset.p,t};render()});
 $('clearTl').onclick=()=>{tl={p:null,t:null};render()};
 $('modeMonth').onclick=()=>{tlMode='month';tl={p:null,t:null};render()};$('modeWeek').onclick=()=>{tlMode='week';tl={p:null,t:null};render()};
 document.querySelector('thead').addEventListener('click',e=>{const th=e.target.closest('th[data-sort]');if(!th)return;sort=sort.k===th.dataset.sort?{k:sort.k,dir:-sort.dir}:{k:th.dataset.sort,dir:1};render()});
-['search','lotFilter','holderFilter','hacFilter','conFilter','abdFilter','finFilter'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
+['search','lotFilter','holderFilter','conFilter','abdFilter','finFilter'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
 $('tbody').addEventListener('click',async e=>{
   const eb=e.target.closest('button[data-edit]'),db=e.target.closest('button[data-del]');
   if(eb)openForm(records.find(r=>String(r.id)===eb.dataset.edit));
@@ -250,12 +236,12 @@ $('tbody').addEventListener('click',async e=>{
 /* ---------- add / edit ---------- */
 function openForm(r){editingId=r?r.id:null;$('modalTitle').textContent=r?'Edit KPM':'Add KPM';
  const dl=f=>`<datalist id="dl_${f}">${[...new Set(records.map(x=>x[f]).filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join('')}</datalist>`;
- $('formFields').innerHTML=FORM.map(([k,l,t,list])=>`<div class="field"><label>${l}</label><input name="${k}" type="${t}" ${['milestone','package'].includes(k)?'required':''} ${list?`list="${list}"`:''} value="${esc(r?.[k]??'')}" ${k==='sr'?'readonly':''}></div>`).join('')+dl('hac_status')+dl('construction_status')+dl('abd_status')+dl('final_status');
+ $('formFields').innerHTML=FORM.map(([k,l,t,list])=>`<div class="field"><label>${l}</label><input name="${k}" type="${t}" ${['milestone','package'].includes(k)?'required':''} ${list?`list="${list}"`:''} value="${esc(r?.[k]??'')}" ${k==='sr'?'readonly':''}></div>`).join('')+dl('construction_status')+dl('abd_status')+dl('final_status');
  $('overlay').style.display='flex'}
 $('addBtn').onclick=()=>openForm(null);$('cancelBtn').onclick=()=>$('overlay').style.display='none';
 $('recordForm').onsubmit=async e=>{e.preventDefault();
  const o=Object.fromEntries(new FormData(e.target)),nn=v=>(v&&String(v).trim())?String(v).trim():null;
- const obj={lot:o.lot||'',milestone:o.milestone.trim(),package:o.package.trim(),hac_status:nn(o.hac_status),sent_date:nn(o.sent_date),construction_status:nn(o.construction_status),construction_date:nn(o.construction_date),abd_status:nn(o.abd_status),abd_date:nn(o.abd_date),final_status:nn(o.final_status),final_date:nn(o.final_date),holder:nn(o.holder),notes:nn(o.notes)};
+  const obj={lot:o.lot||'',milestone:o.milestone.trim(),package:o.package.trim(),sent_date:nn(o.sent_date),construction_status:nn(o.construction_status),construction_date:nn(o.construction_date),abd_status:nn(o.abd_status),abd_date:nn(o.abd_date),final_status:nn(o.final_status),final_date:nn(o.final_date),holder:nn(o.holder),notes:nn(o.notes)};
  let res;
  if(editingId){res=await sb.from(T).update(obj).eq('id',editingId)}
  else{obj.sr=Math.max(0,...records.map(r=>Number(r.sr)||0))+1;res=await sb.from(T).insert(obj)}
@@ -282,14 +268,14 @@ $('excelFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;
   const h=arr[hi].map(x=>String(x||'').trim().toLowerCase());
   const ix=(...names)=>{for(const n of names){const i=h.indexOf(n.toLowerCase());if(i>=0)return i}throw Error('Missing column: '+names[0])};
   const ixo=(...n)=>{try{return ix(...n)}catch(e){return -1}};
-  const C={sr:ixo('SR'),lot:ix('LOT'),ms:ix('Milestone No.'),pk:ix('Packge','Package'),hac:ix('HAC Status'),sent:ix('Send Date','Sent Date'),con:ix('Construction Team Status'),cond:ix('Date'),abd:ix('ABD Team Status'),abdd:ix('Date2'),fin:ix('Batching Team Status','Final Approval'),find:ixo('Date3'),hold:ix('Holder'),notes:ix('Notes')};
+  const C={sr:ixo('SR'),lot:ix('LOT'),ms:ix('Milestone No.'),pk:ix('Packge','Package'),sent:ix('Send Date','Sent Date'),con:ix('Construction Team Status'),cond:ix('Date'),abd:ix('ABD Team Status'),abdd:ix('Date2'),fin:ix('Batching Team Status','Final Approval'),find:ixo('Date3'),hold:ix('Holder'),notes:ix('Notes')};
   const S=v=>{if(v==null)return null;const s=String(v).trim();return s?s:null};
   const D=v=>{if(v==null||v==='')return null;if(v instanceof Date)return ymd(v);if(typeof v==='number'){const p=XLSX.SSF.parse_date_code(v);return `${p.y}-${String(p.m).padStart(2,'0')}-${String(p.d).padStart(2,'0')}`}const s=String(v).trim().slice(0,10);return /^\d{4}-\d{2}-\d{2}$/.test(s)?s:null};
   const imported=[];
   for(const row of arr.slice(hi+1)){
    const ms=S(row[C.ms]),pk=S(row[C.pk]);if(!ms||!pk)continue;
    const sr=C.sr>=0?Number(row[C.sr]):0;
-   imported.push({sr:sr||imported.length+1,lot:S(row[C.lot])||'',milestone:ms,package:pk,hac_status:S(row[C.hac]),sent_date:D(row[C.sent]),construction_status:S(row[C.con]),construction_date:D(row[C.cond]),abd_status:S(row[C.abd]),abd_date:D(row[C.abdd]),final_status:S(row[C.fin]),final_date:D(row[C.find]),holder:S(row[C.hold]),notes:S(row[C.notes])});
+   imported.push({sr:sr||imported.length+1,lot:S(row[C.lot])||'',milestone:ms,package:pk,sent_date:D(row[C.sent]),construction_status:S(row[C.con]),construction_date:D(row[C.cond]),abd_status:S(row[C.abd]),abd_date:D(row[C.abdd]),final_status:S(row[C.fin]),final_date:D(row[C.find]),holder:S(row[C.hold]),notes:S(row[C.notes])});
   }
   if(!imported.length)throw Error('No records found.');
   const key=r=>r.milestone+'||'+r.package;
@@ -303,7 +289,7 @@ $('excelFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;
   tl={p:null,t:null};await load();alert('Import completed.');
  }catch(err){fail(err,'Import failed')}finally{e.target.value=''}};
 $('exportBtn').onclick=()=>{if(!window.XLSX)return alert('Excel library could not load.');
- const data=[['SR','LOT','Milestone No.','Package','HAC Status','Send Date','Construction Team Status','Date','ABD Team Status','Date2','Batching Team Status','Date3','Holder','Notes'],...records.map(r=>[r.sr,r.lot,r.milestone,r.package,r.hac_status,r.sent_date,r.construction_status,r.construction_date,r.abd_status,r.abd_date,r.final_status,r.final_date,r.holder,r.notes])];
+ const data=[['SR','LOT','Milestone No.','Package','Send Date','Construction Team Status','Date','ABD Team Status','Date2','Batching Team Status','Date3','Holder','Notes'],...records.map(r=>[r.sr,r.lot,r.milestone,r.package,r.sent_date,r.construction_status,r.construction_date,r.abd_status,r.abd_date,r.final_status,r.final_date,r.holder,r.notes])];
  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(data),'Lot 38');XLSX.writeFile(wb,'Pending_KPM_Lot38_Export.xlsx')};
 
 /* ---------- start ---------- */
