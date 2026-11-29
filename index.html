@@ -80,7 +80,7 @@ th[data-sort]{cursor:pointer;user-select:none}th[data-sort]:hover{color:var(--bl
 .authfield{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}.authfield label{font-size:12px;color:var(--muted)}
 .tabletools{display:flex;align-items:center;gap:8px}.mobile-sort-label,.mobile-sort{display:none}
 .filterhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px}.filterhead h2{font-size:14px;margin:0}.filterhead button{padding:7px 10px;font-size:12px}
-@media(max-width:600px){
+@media(max-width:1000px){
  body{font-size:14px}header{padding:13px 14px;align-items:flex-start}header h1{font-size:18px}header .actions{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}header .actions button,header .actions .filebtn{min-height:42px;padding:8px 9px;text-align:center;font-size:12px}header .status{font-size:11px;margin-top:3px}
  .wrap{padding:11px}.cardgroup-title{margin:12px 0 7px;align-items:flex-start}.cardgroup-title h2{font-size:13px}.cardgroup-title .hint{font-size:10px}
  .kpis{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 -11px 4px;padding:2px 11px 8px}.kpis>.card{flex:0 0 36vw;min-width:128px;scroll-snap-align:start}.kpis>.sc{flex-basis:76vw;min-width:230px;max-height:210px;overflow-y:auto}.sc{padding:10px}.sc .rows{grid-template-columns:1fr 1fr;column-gap:6px}.srow{font-size:11px;padding:5px 4px}.kpi-value{font-size:22px}
@@ -100,7 +100,17 @@ th[data-sort]{cursor:pointer;user-select:none}th[data-sort]:hover{color:var(--bl
  tbody td:nth-child(7){grid-row:5;grid-column:1/7}
  tbody td:nth-child(8){grid-row:6;grid-column:1/7}
  tbody td:nth-child(9){grid-row:7;grid-column:1/4}
- tbody td:nth-child(10){grid-row:7;grid-column:4/7}
+ tbody td:nth-child(10){grid-row:7;grid-column:4/7}tbody td:nth-child(10){grid-row:7;grid-column:4/7}
+ /* Compact mobile record cards */
+ tbody{gap:6px}
+ tbody>tr:not(.emptyrow){border-radius:10px}
+ tbody>tr:not(.emptyrow) td{padding:3px 7px;font-size:12px;line-height:1.15}
+ tbody>tr:not(.emptyrow) td::before{margin-bottom:1px;font-size:8px;line-height:1.1}
+ tbody>tr:not(.emptyrow) td:nth-child(2){padding:7px 9px}
+ tbody>tr:not(.emptyrow) td:nth-child(2)>b{font-size:14px;line-height:1.15}
+ .pkg{font-size:9px;line-height:1.1;margin-top:2px}
+ .st{padding:2px 5px;font-size:9px;line-height:1.15}
+ .dt{margin-top:1px;font-size:8px;line-height:1.1}
  .sectionhead{gap:8px}.hint{line-height:1.35}.overlay{align-items:flex-end;padding:0}.modal{border-radius:16px 16px 0 0;padding:17px 15px;max-height:88vh}.formgrid{grid-template-columns:1fr}.modalfoot button{min-height:42px;flex:1}
 }
 @media(max-width:370px){header .actions{grid-template-columns:1fr 1fr}.kpis>.card{flex-basis:42vw}.kpis>.sc{flex-basis:82vw}.qrow{grid-template-columns:1fr}.qrow .qc:last-child:nth-child(odd){grid-column:auto}tbody td{padding:7px 7px}tbody td:nth-child(4),tbody td:nth-child(5),tbody td:nth-child(6){grid-column:span 2}.records-head .hint{font-size:10px}}
@@ -335,3 +345,5 @@ if(sb){
  load();
 }else{$('status').textContent='Supabase library failed to load'}
 </script></body></html>
+
+
