@@ -290,7 +290,8 @@ html[data-theme="dark"] tbody td:nth-child(3){background:#111b28!important;borde
 </div>
 <div class="filterhead"><h2>Find a KPM</h2><button type="button" class="ghost" id="resetFilters">Reset filters</button></div>
 <div class="filters">
-<input id="search" placeholder="Search Milestone / Package …">
+<input id="search" list="milestoneSuggestions" placeholder="Search Milestone / Package …" autocomplete="off">
+<datalist id="milestoneSuggestions"></datalist>
 <select id="lotFilter"></select><select id="holderFilter"></select>
 <select id="conFilter"></select><select id="abdFilter"></select><select id="finFilter"></select>
 </div>
@@ -340,6 +341,9 @@ async function load(){
   const {data,error}=await sb.from(T).select('*').order('sr',{ascending:true}).range(0,4999);
   if(error){$('status').textContent='Load error: '+error.message;return}
   records=data||[];
+  $('milestoneSuggestions').innerHTML=[...new Set(records.map(r=>String(r.milestone||'').trim()).filter(Boolean))]
+    .sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}))
+    .map(v=>`<option value="${esc(v)}">`).join('');
   const last=records.map(r=>r.updated_at).filter(Boolean).sort().pop();
   $('status').textContent=last?('Last data update: '+new Date(last).toLocaleString('en-GB')):'No data yet';
   render();
@@ -365,9 +369,17 @@ function plabel(k){return tlMode==='month'?new Date(k+'-01T00:00:00Z').toLocaleD
 function pshort(k,prev){const yy=k.slice(2,4),yr=(!prev||prev.slice(0,4)!==k.slice(0,4))?" '"+yy:'';return tlMode==='month'?new Date(k+'-01T00:00:00Z').toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'})+yr:new Date(k+'T00:00:00Z').toLocaleDateString('en-GB',{day:'2-digit',month:'short',timeZone:'UTC'})+yr}
 
 /* ---------- filtering ---------- */
-function match(r){
+function milestoneSearch(){
   const q=$('search').value.trim().toLowerCase();
-  if(q&&!(String(r.milestone).toLowerCase().includes(q)||String(r.package).toLowerCase().includes(q)))return false;
+  if(!q)return {q,strict:false};
+  const related=records.some(r=>milestoneRelated(r.milestone,q));
+  return {q,strict:related};
+}
+function milestoneRelated(m,q){m=String(m||'').trim().toLowerCase();const next=m[q.length]||'';return m===q||(m.startsWith(q)&&(next==='.'||next==='-'||next==='/'||/\s/.test(next)))}
+function match(r,search){
+  const {q,strict}=search;
+  if(q){const m=String(r.milestone||'').toLowerCase(),p=String(r.package||'').toLowerCase();
+    if(strict?!milestoneRelated(m,q):!(m.includes(q)||p.includes(q)))return false;}
   const lot=$('lotFilter').value,h=$('holderFilter').value;
   if(lot&&(r.lot||'—')!==lot)return false;
   if(h&&holderKey(r)!==h)return false;
@@ -375,9 +387,12 @@ function match(r){
   if(qf&&!QF[qf](r))return false;
   if(tl.p){const ev=tl.t?EVS.filter(e=>e[0]===tl.t):EVS;if(!ev.some(([,f])=>pkey(r[f])===tl.p))return false}
   return true}
-const filtered=()=>records.filter(match);
+const filtered=()=>{const search=milestoneSearch();return records.filter(r=>match(r,search))};
 function sorted(a){const g={sr:r=>Number(r.sr),lot:r=>r.lot||'',milestone:r=>r.milestone,sent:r=>r.sent_date||'',con:r=>r.construction_status||'',abd:r=>r.abd_status||'',fin:r=>r.final_status||'',holder:r=>holderKey(r),days:r=>daysOf(r)}[sort.k];
- return a.slice().sort((x,y)=>{const u=g(x),v=g(y),bx=u===null||u==='',by=v===null||v==='';if(bx!==by)return bx?1:-1;
+ const search=milestoneSearch();
+ return a.slice().sort((x,y)=>{if(search.strict){const xe=String(x.milestone||'').trim().toLowerCase()===search.q,ye=String(y.milestone||'').trim().toLowerCase()===search.q;if(xe!==ye)return xe?-1:1;
+   if(sort.k==='sr'){const mc=String(x.milestone||'').localeCompare(String(y.milestone||''),undefined,{numeric:true,sensitivity:'base'});if(mc)return mc;}}
+  const u=g(x),v=g(y),bx=u===null||u==='',by=v===null||v==='';if(bx!==by)return bx?1:-1;
   const c=typeof u==='number'&&typeof v==='number'?u-v:String(u).localeCompare(String(v),undefined,{numeric:true});return c*sort.dir||(Number(x.sr)-Number(y.sr))})}
 
 /* ---------- render ---------- */
